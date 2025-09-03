@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TutorPulse</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Meta Pixel Code -->
+    <script>
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', 'YOUR_PIXEL_ID'); // Replace 'YOUR_PIXEL_ID' with your actual Meta Pixel ID
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1"/></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <style>
+        /* General Body and HTML Styles */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: #f0f7f9; /* Light, soft background */
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Headings */
+        h1, h2, h3 {
+            font-family: 'Nunito', sans-serif;
+            color: #0d47a1; /* Darker blue for headings */
+            margin-bottom: 15px;
+        }
+
+        /* Header Styling */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0d47a1;
+            text-decoration: none;
+            display: flex; /* Make it a flex container */
+            align-items: center; /* Vertically align items */
+        }
+        .logo img {
+            max-height: 50px; /* Adjust as needed for your logo's height */
+            width: auto;
+            margin-right: 10px; /* Space between logo and potential text fallback */
+        }
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+        nav ul li {
+            margin-left: 25px;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        nav ul li a:hover {
+            color: #42a5f5; /* Medium blue on hover */
+        }
+
+        /* Hero Section Styling */
+        #hero {
+            background-color: #e3f2fd; /* Very light blue, friendly background */
+            text-align: left; /* Align text to the left */
+            padding: 100px 5%; /* Adjust padding for better spacing */
+            border-radius: 12px; /* Slightly more rounded */
+            margin: 30px 5%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            display: flex; /* Enable flexbox */
+            align-items: center; /* Vertically align items */
+            justify-content: space-between; /* Space out content and image */
+            flex-wrap: wrap; /* Allow items to wrap on smaller screens */
+            flex-direction: row; /* Default to row on desktop */
+        }
+        .hero-content {
+            flex: 1; /* Allow content to take available space */
+            min-width: 400px; /* Ensure content doesn't get too small */
+            margin-right: 40px; /* Space between content and image */
+            text-align: left;
+        }
+        .hero-image {
+            flex: 1; /* Allow image to take available space */
+            min-width: 400px; /* Ensure image doesn't get too small */
+            text-align: right; /* Align image to the right */
+        }
+        .hero-image img {
+            max-width: 100%; /* Ensure image is responsive */
+            height: auto;
+            border-radius: 16px; /* Rounded corners for the image */
+            box-shadow: 0 10px 25px rgba(0,0,0,.08); /* Subtle box-shadow */
+            object-fit: cover; /* Ensure image doesn't distort */
+            aspect-ratio: 16/11;
+        }
+        #hero h2 {
+            font-size: 52px;
+            color: #0d47a1;
+            margin-bottom: 20px;
+        }
+        #hero p {
+            font-size: 22px;
+            color: #444;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        #hero button {
+            background-color: #42a5f5; /* Medium blue for button */
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            font-size: 20px;
+            border-radius: 30px; /* More rounded button */
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        #hero button:hover {
+            background-color: #2196f3;
+            transform: translateY(-2px);
+        }
+
+        /* About Section Styling */
+        #about {
+            padding: 80px 5%;
+            text-align: center;
+            background-color: #ffffff;
+            border-radius: 12px;
+            margin: 30px 5%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        #about h2 {
+            font-size: 44px;
+            color: #0d47a1;
+            margin-bottom: 25px;
+        }
+        #about p {
+            font-size: 19px;
+            line-height: 1.7;
+            max-width: 850px;
+            margin: 0 auto 50px auto;
+            color: #555;
+        }
+        .about-features {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        .feature-item {
+            text-align: center;
+            max-width: 280px;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        .feature-item:hover {
+            transform: translateY(-5px);
+        }
+        .feature-item i {
+            font-size: 50px;
+            color: #42a5f5;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .feature-item h3 {
+            font-size: 22px;
+            color: #0d47a1;
+            margin-bottom: 12px;
+        }
+        .feature-item p {
+            font-size: 16px;
+            color: #777;
+            margin-bottom: 0;
+        }
+
+        /* How It Works Section Styling */
+        #how-it-works {
+            padding: 80px 5%;
+            background-color: #e3f2fd; /* Light blue background */
+            text-align: center;
+            border-radius: 12px;
+            margin: 30px 5%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        #how-it-works h2 {
+            font-size: 44px;
+            color: #0d47a1;
+            margin-bottom: 40px;
+        }
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .step-card {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            max-width: 300px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .step-card:hover {
+            transform: translateY(-5px);
+        }
+        .step-card i {
+            font-size: 60px;
+            color: #42a5f5;
+            margin-bottom: 20px;
+        }
+        .step-card h3 {
+            font-size: 24px;
+            color: #0d47a1;
+            margin-bottom: 15px;
+        }
+        .step-card p {
+            font-size: 17px;
+            color: #555;
+        }
+
+        /* Testimonial Section Styling */
+        #testimonials {
+            padding: 80px 5%;
+            background-color: #f0f7f9;
+            text-align: center;
+            border-radius: 12px;
+            margin: 30px 5%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        #testimonials h2 {
+            font-size: 44px;
+            color: #0d47a1;
+            margin-bottom: 40px;
+        }
+        .testimonial-card {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .testimonial-card .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #e0f7fa; /* Light background for avatar */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px auto;
+            font-size: 24px;
+            color: #0d47a1;
+            font-weight: 600;
+        }
+        .testimonial-card p {
+            font-size: 20px;
+            line-height: 1.9;
+            color: #333;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        .testimonial-card span {
+            font-size: 17px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        
+        /* Trial Section Styling */
+        #trial {
+            padding: 80px 5%;
+            background-color: #f0f7f9; /* Light, soft background for trial */
+            text-align: center;
+            border-radius: 12px;
+            margin: 30px 5%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        #trial h2 {
+            font-size: 44px;
+            color: #0d47a1;
+            margin-bottom: 25px;
+        }
+        #trial p {
+            font-size: 19px;
+            color: #444;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .trial-note {
+            font-size: 18px;
+            color: #2e7d32; /* A nice green color */
+            font-weight: 600;
+            margin-top: -20px;
+            margin-bottom: 30px;
+        }
+
+        #pricing {
+            padding: 80px 5%;
+            background-color: #f0f7f9;
+            text-align: center;
+            border-radius: 12px;
+            margin: 30px 5%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        #pricing h2 {
+            font-size: 44px;
+            color: #0d47a1;
+            margin-bottom: 40px;
+        }
+        #pricing p {
+            font-size: 19px;
+            line-height: 1.7;
+            max-width: 850px;
+            margin: 0 auto 50px auto;
+            color: #555;
+        }
+
+        /* WhatsApp Button Styling */
+        .whatsapp-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366; /* WhatsApp Green */
+            color: white;
+            border-radius: 50%;
+            width: 65px;
+            height: 65px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .whatsapp-button:hover {
+            background-color: #128c7e; /* Darker green on hover */
+            transform: scale(1.1);
+        }
+        .whatsapp-button a {
+            color: white;
+            font-size: 32px; /* Larger icon size */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            text-decoration: none;
+        }
+
+        /* Footer Styling */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            background-color: #212121; /* Darker footer background */
+            color: #f0f0f0;
+            margin-top: 50px;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            padding: 30px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .footer-section h3 {
+            color: #42a5f5; /* Medium blue for footer headings */
+            margin-bottom: 18px;
+            font-size: 22px;
+        }
+        .footer-section p,
+        .footer-section a {
+            color: #cbd5e1; /* Lighter grey for footer text */
+            margin-bottom: 12px;
+        }
+        .footer-section a:hover {
+            color: #42a5f5;
+        }
+        .footer-text {
+            max-width: 250px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .social-icons a {
+            color: #b0bec5;
+            font-size: 26px;
+            margin: 0 12px;
+            transition: color 0.3s ease;
+        }
+        .social-icons a:hover {
+            color: #42a5f5;
+        }
+        .footer-bottom {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #37474f;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 960px) {
+            #hero {
+                flex-direction: column; /* Stack on mobile */
+                text-align: center;
+            }
+            .hero-content {
+                margin-right: 0;
+                margin-bottom: 40px; /* Space between text and image on mobile */
+            }
+            .hero-image {
+                text-align: center;
+            }
+            #hero h2 {
+                font-size: 40px;
+            }
+            #hero p {
+                font-size: 18px;
+            }
+            #hero button {
+                padding: 15px 25px;
+                font-size: 18px;
+            }
+            #about h2,
+            #testimonials h2,
+            #booking h2 {
+                font-size: 36px;
+            }
+            .about-features,
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+            }
+            .feature-item,
+            .footer-section {
+                margin-bottom: 30px;
+            }
+            .whatsapp-button {
+                width: 55px;
+                height: 55px;
+                bottom: 20px;
+                right: 20px;
+            }
+            .whatsapp-button a {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 24px;
+            }
+            nav ul li {
+                margin: 0 8px 8px 8px;
+            }
+            #hero h2 {
+                font-size: 32px;
+            }
+            #hero p {
+                font-size: 16px;
+            }
+            #hero button {
+                font-size: 16px;
+                padding: 12px 20px;
+            }
+            #about h2,
+            #testimonials h2,
+            #booking h2 {
+                font-size: 30px;
+            }
+            .testimonial-card p {
+                font-size: 16px;
+            }
+            .testimonial-card span {
+                font-size: 14px;
+            }
+            .whatsapp-button {
+                width: 50px;
+                height: 50px;
+                bottom: 15px;
+                right: 15px;
+            }
+            .whatsapp-button a {
+                font-size: 24px;
+            }
+        }
+
+        /* Cookie Consent Banner Styling */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #333;
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 15px;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .cookie-banner p {
+            margin: 0;
+            margin-right: 20px;
+            flex-grow: 1;
+            text-align: left;
+        }
+        .cookie-banner button {
+            background-color: #4CAF50; /* Green for accept button */
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: background-color 0.3s ease;
+        }
+        .cookie-banner button:hover {
+            background-color: #45a049;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">
+            <img src="logo.png" alt="TutorPulse">
+            TutorPulse
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#trial">Book Free Trial (2 Classes)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="hero-content">
+                <h2>Unlock Your Child’s Learning Potential Today</h2>
+                <p>From Math to English, our expert tutors build confidence and results through personalised 1:1 online lessons.</p>
+                <button onclick="smoothScrollToTrial(event)">Book Free Trial (2 Classes)</button>
+            </div>
+            <div class="hero-image">
+                <img 
+    src="https://images.pexels.com/photos/4103247/pexels-photo-4103247.jpeg?auto=compress&cs=tinysrgb&w=800&h=550&dpr=1" 
+    alt="Kids learning online happily" 
+    style="width:100%; border-radius:16px; object-fit:cover; aspect-ratio: 16/11; box-shadow: 0 10px 25px rgba(0,0,0,.08);" 
+  />
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>About TutorPulse</h2>
+            <p>At TutorPulse, we believe every child deserves a learning experience tailored to their strengths. That’s why our lessons are:</p>
+            <div class="about-features">
+                <div class="feature-item">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Engaging</h3>
+                    <p>90-minute interactive sessions keep kids curious and focused.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-user-check"></i>
+                    <h3>Personalised</h3>
+                    <p>Tutors adapt to your child’s pace in Math, English, Science, and early Data/Coding.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>Flexible</h3>
+                    <p>Evening and weekend slots fit around your family’s schedule.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-award"></i>
+                    <h3>Trusted</h3>
+                    <p>With years of teaching experience, our tutors have helped children worldwide build confidence and better grades.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works">
+            <h2>How It Works</h2>
+            <div class="steps-container">
+                <div class="step-card">
+                    <i class="fas fa-gift"></i>
+                    <h3>Step 1: Free Trial (2 Classes)</h3>
+                    <p>Try before you commit.</p>
+                </div>
+                <div class="step-card">
+                    <i class="fas fa-user-friends"></i>
+                    <h3>Step 2: Get Matched</h3>
+                    <p>We pair your child with the best-fit tutor.</p>
+                </div>
+                <div class="step-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Step 3: Learn & Track</h3>
+                    <p>Weekly 90-minute sessions with regular parent updates.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <h2>Our Student Testimonials</h2>
+            <div class="testimonial-card">
+                <div class="avatar"><span>S</span></div>
+                <p>“After just a month, my son stopped saying ‘I can’t do math.’ Now he’s excited to show me what he’s solved. The tutor was patient, kind, and really understood him.”</p>
+                <span>— Sophia, Parent of Grade 6 Student (Toronto)</span>
+            </div>
+            <div class="testimonial-card">
+                <div class="avatar"><span>R</span></div>
+                <p>“We tried two free classes and immediately noticed the difference. My daughter started asking questions at home — something she never used to do.”</p>
+                <span>— Raj, Parent of Grade 4 Student (Vancouver)</span>
+            </div>
+            <div class="testimonial-card">
+                <div class="avatar"><span>L</span></div>
+                <p>“The 90-minute sessions give my child enough time to focus without feeling rushed. We’ve seen steady progress in both English and Science.”</p>
+                <span>— Linda, Parent of Grade 7 Student (Calgary)</span>
+            </div>
+        </section>
+
+        <section id="pricing">
+            <h2>Affordable & Flexible Plans</h2>
+            <p>Every child’s learning journey is unique, and so are their needs. We offer personalised tutoring plans designed to fit your child’s specific goals and your family’s schedule. Our flexible options ensure you get the support you need without being locked into fixed prices.</p>
+            <div class="pricing-container" style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 40px;">
+                <div class="plan-card" style="background-color: #ffffff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); max-width: 300px; text-align: center; transition: transform 0.3s ease;">
+                    <h3>Starter Plan</h3>
+                    <p style="font-size: 1.1em; color: #555;">1 x 90-minute session per week</p>
+                    <p style="font-size: 0.9em; color: #777;">Ideal for consistent support in one subject.</p>
+                </div>
+                <div class="plan-card" style="background-color: #ffffff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); max-width: 300px; text-align: center; transition: transform 0.3s ease;">
+                    <h3>Growth Plan</h3>
+                    <p style="font-size: 1.1em; color: #555;">2 x 90-minute sessions per week</p>
+                    <p style="font-size: 0.9em; color: #777;">Great for making steady progress across multiple subjects.</p>
+                </div>
+                <div class="plan-card" style="background-color: #ffffff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); max-width: 300px; text-align: center; transition: transform 0.3s ease;">
+                    <h3>Intensive Plan</h3>
+                    <p style="font-size: 1.1em; color: #555;">3+ x 90-minute sessions per week</p>
+                    <p style="font-size: 0.9em; color: #777;">Designed for accelerated learning or exam preparation.</p>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 40px; font-size: 1.1em; color: #444;">Most families invest around $20–$30 per session, depending on the subject and schedule. We’ll work with you to find the best fit.</p>
+        </section>
+
+        <section id="trial">
+            <h2>Book Your FREE Trial Class!</h2>
+            <p>Experience personalised online tutoring in Math, English, Science, Data/Coding for ages 3–16. Your first two 90-minute sessions are completely free!</p>
+            <p class="trial-note">Two free trial classes included. No credit card required.</p>
+            <div class="google-form-container">
+                <!-- IMPORTANT: Replace the src with your actual Google Form embed link. Ensure your form collects: Parent’s name, Child’s age, Subjects of interest, Preferred lesson times. -->
+                <iframe 
+  src="https://docs.google.com/forms/d/e/1FAIpQLSdBW7M9-r5ZwvJ3q3ch8-o0bb6yhjcjxtLsEt6YTWK5AzCQqA/viewform?embedded=true" 
+  width="100%" 
+  height="850" 
+  frameborder="0" 
+  marginheight="0" 
+  marginwidth="0" 
+  style="border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,.08)">
+  Loading…
+</iframe>
+<p style="text-align:center; margin-top:10px">
+  Having trouble with the embed? 
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSey3P2hjbFOhK62qL3zOWLPG2qKcvkta0b3bYHLoHR51rPcLQ/viewform" target="_blank" rel="noopener">
+    Open the form in a new tab
+  </a>.
+</p>
+            </div>
+        </section>
+
+        
+    </main>
+
+    <div class="whatsapp-button">
+        <a href="https://wa.me/+2348030401989?text=Hello%20TutorPulse%2C%20I%20want%20to%20book%20my%20free%20trial%20classes." target="_blank" aria-label="Chat with us on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>TutorPulse</h3>
+                <p class="footer-text">Online tutoring for kids worldwide – HQ in Lagos, Nigeria (serving families globally).</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#trial">Book Trial</a>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/tutorpulse" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://wa.me/message/LU2KMC7OTGZUF1" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 TutorPulse. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div id="cookieConsentBanner" class="cookie-banner">
+        <p>We use cookies and analytics tools (like Meta Pixel) to improve your experience and connect with families who need us most. By continuing, you agree to this.</p>
+        <button id="dismissCookieBanner">Got it!</button>
+    </div>
+
+    <script>
+        const cookieBanner = document.getElementById('cookieConsentBanner');
+        const dismissButton = document.getElementById('dismissCookieBanner');
+        const COOKIE_CONSENT_KEY = 'tutorpulse_cookie_consent';
+
+        // Check if user has already dismissed the banner
+        if (localStorage.getItem(COOKIE_CONSENT_KEY)) {
+            cookieBanner.style.display = 'none';
+        } else {
+            cookieBanner.style.display = 'flex'; // Show if not dismissed
+        }
+
+        // Handle dismiss button click
+        dismissButton.addEventListener('click', () => {
+            localStorage.setItem(COOKIE_CONSENT_KEY, 'true');
+            cookieBanner.style.display = 'none';
+        });
+    </script>
+
+    <script>
+        function smoothScrollToTrial(event) {
+            event.preventDefault(); // Prevent default anchor link behavior
+            document.querySelector('#trial').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+    </script>
+    <script>
+      window.addEventListener("message", (event) => {
+        if (event.origin.includes("google.com")) {
+          const iframe = document.querySelector("#trial iframe");
+          if (iframe && event.data && !isNaN(event.data)) {
+            iframe.style.height = event.data + "px";
+          }
+        }
+      });
+    </script>
+</body>
+</html>
